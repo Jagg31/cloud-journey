@@ -1,0 +1,4 @@
+app name = payment-service
+port = 8080
+environment = test
+
