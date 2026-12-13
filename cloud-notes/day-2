@@ -1,0 +1,93 @@
+# Day 2: Working with Files in Linux
+
+## Commands learned
+| Command | What it does |
+|---|---|
+| `cat file` | Prints a file's contents |
+| `nano file` | Terminal text editor (save: Ctrl+O then Enter, exit: Ctrl+X) |
+| `echo "text" > file` | Writes text to a file, overwriting it |
+| `echo "text" >> file` | Appends text to the end of a file |
+| `cp source destination` | Copies a file (`cp -r` copies a folder) |
+| `mv source destination` | Moves a file, or renames it if the destination is a new name |
+| `rm file` | Deletes a file permanently (no recycle bin) |
+| `rmdir folder` | Deletes an empty folder only |
+| `rm -r folder` | Deletes a folder and everything inside it |
+
+## Labs practiced
+
+### Lab 1: Write and read a file
+```bash
+cd ~/bank-app/config
+nano settings.conf      # added app_name, port=8080, environment
+cat settings.conf
+```
+
+### Lab 2: Add text without an editor
+```bash
+cd ~/bank-app/logs
+echo "INFO: payment service started" > app.log
+echo "INFO: user login successful" >> app.log
+echo "ERROR: database connection failed" >> app.log
+cat app.log
+```
+Observation: `>` overwrites the file, `>>` appends to it.
+
+### Lab 3: Copy (backup habit)
+```bash
+cd ~/bank-app/config
+cp settings.conf settings.conf.bak
+ls
+```
+Observation: copy before editing a config file so it can be restored.
+
+### Lab 4: Edit the original, keep the backup
+```bash
+nano settings.conf      # changed port=8080 to port=9090
+cat settings.conf
+cat settings.conf.bak   # still shows the old value
+```
+
+### Lab 5: Rename and move
+```bash
+mv settings.conf.bak settings.conf.old     # rename
+mv settings.conf.old ~/bank-app/scripts/   # move
+ls ~/bank-app/scripts
+```
+Observation: `mv` is used for both renaming and moving.
+
+### Lab 6: Copy a whole folder
+```bash
+cd ~/bank-app
+cp -r logs logs-backup
+ls logs-backup
+```
+Observation: copying a folder needs `-r` (recursive).
+
+### Lab 7: Delete carefully
+```bash
+rm logs-backup/error.log    # deleted one file
+rm logs-backup              # error: Is a directory
+rm -r logs-backup           # works
+ls
+```
+Observation: run `pwd` and `ls` before deleting anything.
+
+## Key concepts
+- `>` overwrites a file; `>>` appends.
+- Copy before you edit a config file.
+- `rm` is permanent, so check location and contents first.
+- No output from a command usually means success.
+
+## Break-and-fix: errors and causes
+| Command | Result | Cause |
+|---|---|---|
+| `mv logs/app.log logs/app.log` | "are the same file" | Source and destination are identical |
+| `cp config/missing.conf logs/` | No such file or directory | Source file does not exist |
+| `cat logs/error.log` | No output, no error | File is empty (empty is not the same as missing) |
+| `rm config` | Is a directory | Folders need `rm -r` (or `rmdir` if empty) |
+
+## Interview line
+Before deleting or editing anything in production, I check my location with `pwd`, list the contents with `ls`, and take a backup with `cp`.
+
+## Confusion / questions
+- (add anything that confused you here)

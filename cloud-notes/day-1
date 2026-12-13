@@ -1,0 +1,92 @@
+# Day 1: Linux Basics and First Commands
+
+## Concepts
+- **Operating system:** software that lets you use a computer's hardware (Windows, Linux).
+- **Terminal:** a window where you type commands instead of clicking. Cloud servers have no desktop, so this is how you control them.
+- **Shell (bash):** the program inside the terminal that reads and runs your command.
+- **Prompt:** `username@machine:~$` where `~` is the home folder and `$` means the shell is ready.
+- **Root (`/`):** the top of the Linux folder structure. `/home/username` is my home.
+- Folder names are **case-sensitive**: `Logs` and `logs` are different. Avoid spaces in names.
+
+## Commands learned
+| Command | What it does |
+|---|---|
+| `pwd` | Shows where I am |
+| `ls` | Lists files and folders |
+| `ls -l` | Lists with details (permissions, size, date) |
+| `ls -a` | Shows hidden files |
+| `ls -R` | Lists everything inside every folder (recursive) |
+| `cd folder` | Moves into a folder |
+| `cd ..` | Goes back one level |
+| `cd ~` | Goes to the home folder |
+| `mkdir folder` | Creates a folder |
+| `touch file` | Creates an empty file |
+| `clear` | Cleans the screen |
+
+## Labs practiced
+
+### Lab 1: Look around
+```bash
+pwd
+ls
+ls -l
+ls -a
+```
+
+### Lab 2: Build a bank application structure
+```bash
+mkdir bank-app
+cd bank-app
+pwd
+mkdir logs config scripts
+ls
+```
+
+### Lab 3: Create files inside
+```bash
+touch logs/app.log
+touch logs/error.log
+touch config/settings.conf
+touch scripts/start.sh
+ls logs
+ls -l config
+```
+
+### Lab 4: Move around
+```bash
+cd logs
+pwd
+cd ..
+pwd
+cd ~
+pwd
+cd bank-app/config
+pwd
+cd ~
+```
+
+### Lab 5: See the whole structure
+```bash
+ls -R bank-app
+```
+Observation: `-R` shows everything inside every folder.
+
+## Key concepts
+- Use `pwd` often to check my location.
+- Press **Tab** to auto-complete names and avoid typos.
+- No output from a command usually means success.
+
+## Break-and-fix: errors and causes
+| Command | Result | Cause |
+|---|---|---|
+| `cd bank-app/Logs` | No such file or directory | Linux is case-sensitive; the folder is `logs` |
+| `mkdir bank-app` | File exists | A folder name must be unique in one location |
+| `touch` | missing file operand | The command needs an argument (a file name) |
+
+Observation: after the failed `cd`, I was still in my home folder, which is why `mkdir bank-app` said the folder already exists.
+
+## Interview line
+When a command fails, I read the exact error message first. It usually tells me what is wrong, such as a wrong path, a missing argument or a permissions problem.
+
+## Confusion / questions
+- (add anything that confused you here)
