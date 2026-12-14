@@ -1,0 +1,48 @@
+# Day 3: Reading Logs with head, tail, 
+grep and wc
+
+## Commands learned
+| Command | What it does |
+|---|---|
+| `head file` | Shows the first 10 lines (`head -n 3 file` for 3) |
+| `tail file` | Shows the last 10 lines (`tail -n 3 file` for 3) |
+| `tail -f file` | Watches new lines live (stop with Ctrl+C) |
+| `grep "word" file` | Shows only lines containing the word |
+| `grep -c` | Counts matching lines |
+| `grep -n` | Shows line numbers |
+| `grep -i` | Ignores upper/lower case |
+| `grep -v` | Shows lines that do NOT match |
+| `wc -l file` | Counts lines |
+| `\|` (pipe) | Sends one command's output into the next |
+
+## Labs practiced
+1. Created a 1000-line fake log (`payment.log`) with a helper loop; `wc -l` showed 1000.
+2. `head`, `tail`, `head -n 3`, `tail -n 3` to see the start and end.
+3. `grep ERROR`, `grep -c` counts: ERROR 100, WARN 100, INFO 800, database timeout 20.
+4. `grep -n`, `grep -i error | head -n 5`, `grep -v "INFO" | head -n 5`.
+5. Combined tools: `grep "ERROR" payment.log | tail -n 3`, `| wc -l`, `grep "txn=500"`. Last database timeout was txn=1000.
+6. Used two windows: `tail -f payment.log` in one and `echo ... >> payment.log` in the other, and watched new lines appear live.
+
+## Key concepts
+- Never read big logs top to bottom: use `tail`, `grep` and `wc`.
+- Multi-word search text needs quotes: `grep "database timeout" payment.log`.
+- `grep` is case-sensitive: use `-i` when unsure.
+- Zero matches does not always mean zero problems; check case and the file name.
+- `>>` appends every time it runs (txn=1001 appeared twice because I ran it twice).
+
+## Errors and causes
+| Command | Result | Cause |
+|---|---|---|
+| `grep "error" payment.log \| wc -l` | 0 | Case-sensitive; the log has ERROR |
+| `grep "ERROR" nofile.log` | No such file or directory | File does not exist |
+| `head -n abc payment.log` | invalid number of lines | `-n` needs a number |
+| `tail -n 3 ~/bank-app/logs` | Is a directory | Needs a file name |
+| `grep database timeout payment.log` | timeout: No such file | Missing quotes; shell split the words |
+| `hrad -n 10` | command not found | Typo in `head` |
+| `tail-n 1` | command not found | Missing space after `tail` |
+
+## Interview line
+To investigate failing payments, I check the latest lines with `tail`, search for errors with `grep`, count them with `wc -l`, and watch live with `tail -f`.
+
+## Confusion / questions
+- (add anything that confused you here)
